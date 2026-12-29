@@ -1,0 +1,41 @@
+const food = [
+  ["Butter Chicken",320,"Non-Veg","🍗"],
+  ["Paneer Tikka",240,"Veg","🧀"],
+  ["Dal Makhani",210,"Veg","🍲"],
+  ["Veg Biryani",220,"Veg","🍛"],
+  ["Margherita Pizza",250,"Fast Food","🍕"],
+  ["Burger",120,"Fast Food","🍔"],
+  ["Gulab Jamun",90,"Sweets","🍮"],
+  ["Lassi",80,"Drinks","🥛"]
+];
+const cart = {};
+let filter = "All";
+const $ = id => document.getElementById(id);
+
+function showMenu(){
+  $("filters").innerHTML = ["All", ...new Set(food.map(f => f[2]))]
+    .map(c => `<button class="${c===filter?'on':''}" onclick="filter='${c}';showMenu()">${c}</button>`).join("");
+  $("grid").innerHTML = food.map((f,i) => filter!=="All" && f[2]!==filter ? "" :
+    `<div class="item"><span>${f[3]}</span><h3>${f[0]}</h3><p>₹${f[1]}</p><button onclick="change(${i},1)">Add to cart</button></div>`).join("");
+}
+function change(i,n){
+  cart[i] = (cart[i]||0) + n;
+  if(cart[i] <= 0) delete cart[i];
+  $("msg").textContent = "";
+  showCart();
+}
+function showCart(){
+  let total = 0, count = 0;
+  let html = Object.entries(cart).map(([i,q]) => {
+    total += food[i][1]*q; count += q;
+    return `<div class="row"><span>${food[i][0]} – ₹${food[i][1]*q}</span><span><button onclick="change(${i},-1)" aria-label="Kam karein">−</button> ${q} <button onclick="change(${i},1)" aria-label="Badhayein">+</button></span></div>`;
+  }).join("");
+  $("cart").innerHTML = count ? html + `<div class="row"><b>Total: ₹${total}</b><button onclick="order()">Order karein</button></div>` : "Cart khaali hai. Menu se kuch add kijiye.";
+  $("count").textContent = count;
+}
+function order(){
+  for(const k in cart) delete cart[k];
+  showCart();
+  $("msg").textContent = "✅ Demo order ho gaya! (Asli order kahin bheja nahi gaya.)";
+}
+showMenu(); showCart();

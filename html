@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chulha House – Food Website</title>
+<meta name="claude:search" content="A food ordering website for a sample restaurant called Chulha House. Visitors filter a menu, add dishes to a cart and place a demo order. Bright blue and marigold dhaba style.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><b>🔥 Chulha House</b><div><a href="#menu">Menu</a><a href="#order">Cart (<span id="count">0</span>)</a></div></nav>
+<header class="hero"><div>
+  <h1>Garma garam khana, seedha chulhe se</h1>
+  <p>Ghar jaisa swaad. Apni pasand chuniye aur order kijiye.</p><br>
+  <button onclick="document.getElementById('menu').scrollIntoView()">Menu dekhein</button>
+</div></header>
+<main>
+  <section id="menu"><h2>Hamara menu</h2><div class="filters" id="filters"></div><div class="grid" id="grid"></div></section>
+  <section id="order"><h2>Aapka cart</h2><div id="cart"></div><p id="msg" role="status"></p></section>
+</main>
+<footer>Chulha House · Roz 11 AM – 11 PM · Demo website</footer>
+<script src="script.js"></script>
+</body>
+</html>
